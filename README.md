@@ -99,7 +99,7 @@ cd ../mobile
 flutter run --dart-define=BRAND=bbqrice --dart-define=API_BASE_URL=http://100.107.174.72:3002
 ```
 
-Demo accounts (password `password123`): `admin@bbqrice-inspection.test`, `inspector@bbqrice-inspection.test`, `manager@bbqrice-inspection.test` (Johns Creek).
+Demo accounts (password `1234`): `admin@bbq.test`, `inspector@bbq.test`, `manager@bbq.test` (Johns Creek).
 
 Without `BRAND=bbqrice` the app keeps its original look; without `SEED_BRAND` the bakery demo data is seeded. Brand colors are in `mobile/lib/theme/app_theme.dart`, names in `mobile/lib/brand/brand.dart`, and the BBQ+Rice seed data in `backend/db/seeds/bbq_rice.rb`.
 

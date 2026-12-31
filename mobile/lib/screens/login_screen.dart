@@ -19,7 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
   // Demo accounts (see README) are prefilled in debug builds only.
   final _email = TextEditingController(text: Brand.demoEmail);
   final _password =
-      TextEditingController(text: kDebugMode ? 'password123' : '');
+      TextEditingController(text: kDebugMode ? Brand.demoPassword : '');
   String? _error;
   bool _busy = false;
   bool _showPassword = false;

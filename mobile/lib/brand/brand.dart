@@ -20,8 +20,9 @@ abstract final class Brand {
 
   /// Demo inspector prefilled in debug builds (see README).
   static String get demoEmail => kDebugMode
-      ? (kIsBbqRice
-          ? 'inspector@bbqrice-inspection.test'
-          : 'inspector@bakery-inspection.test')
+      ? (kIsBbqRice ? 'inspector@bbq.test' : 'inspector@bakery-inspection.test')
       : '';
+
+  /// Demo password prefilled in debug builds (see README).
+  static const demoPassword = kIsBbqRice ? '1234' : 'password123';
 }

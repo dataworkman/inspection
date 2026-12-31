@@ -1,23 +1,23 @@
 # BBQ+Rice Korean BBQ Bowl: the stores listed on bbqrice.com, a checklist built
-# for a rice-bowl and grill kitchen, and demo accounts (password "password123").
+# for a rice-bowl and grill kitchen, and demo accounts (password "1234").
 # Loaded from db/seeds.rb when SEED_BRAND=bbqrice, so the same production guard
 # applies. Street addresses and phone numbers aren't published per store, so
 # each store carries only its neighborhood; fill in the rest in the app.
 
 organization = Organization.find_or_create_by!(name: "BBQ+Rice Korean BBQ Bowl")
 
-admin = User.find_or_create_by!(email: "admin@bbqrice-inspection.test") do |user|
+admin = User.find_or_create_by!(email: "admin@bbq.test") do |user|
   user.organization = organization
   user.name = "BBQ+Rice HQ"
   user.role = "admin"
-  user.password = "password123"
+  user.password = "1234"
 end
 
-User.find_or_create_by!(email: "inspector@bbqrice-inspection.test") do |user|
+User.find_or_create_by!(email: "inspector@bbq.test") do |user|
   user.organization = organization
   user.name = "Field Inspector"
   user.role = "inspector"
-  user.password = "password123"
+  user.password = "1234"
 end
 
 [
@@ -42,12 +42,12 @@ end
 
 johns_creek = organization.stores.find_by!(store_code: "JCRK")
 
-manager = User.find_or_create_by!(email: "manager@bbqrice-inspection.test") do |user|
+manager = User.find_or_create_by!(email: "manager@bbq.test") do |user|
   user.organization = organization
   user.name = "Johns Creek Manager"
   user.role = "store_manager"
   user.store = johns_creek
-  user.password = "password123"
+  user.password = "1234"
 end
 manager.update!(store: johns_creek) if manager.store.nil?
 

@@ -62,7 +62,7 @@ class CorsAndSeedsTest < ActionDispatch::IntegrationTest
     template = organization.inspection_templates.sole
     assert_equal 100, template.inspection_categories.sum(:weight)
     assert_equal 25, template.inspection_questions.count
-    assert User.find_by!(email: "manager@bbqrice-inspection.test").store.store_code == "JCRK"
+    assert User.find_by!(email: "manager@bbq.test").store.store_code == "JCRK"
 
     # Seeding again changes nothing.
     assert_output(/Seeded BBQ\+Rice: 11 stores/) { load Rails.root.join("db/seeds.rb") }
