@@ -86,6 +86,23 @@ mise exec flutter@latest -- flutter run --dart-define=API_BASE_URL=http://<host>
 | `PHOTO_URL_TTL_MINUTES` | backend | How long the signed photo links in API responses stay valid (default 60). Every response carries fresh links. |
 | `SQLITE_DIR` | backend | Directory of the production SQLite files (default `storage`); put it on a persistent volume. |
 
+## BBQ+Rice Korean BBQ Bowl version
+
+The same app can be built for BBQ+Rice: a charcoal-and-ember look, the BBQ+Rice wordmark on the login screen, its stores and a checklist made for a rice-bowl and grill kitchen (food safety and temperatures, grill line, bowl standards, service, facility).
+
+```bash
+cd backend
+SEED_BRAND=bbqrice bin/rails db:seed      # 11 stores, 25 checklist items, demo accounts
+bin/rails server -b 0.0.0.0 -p 3002
+
+cd ../mobile
+flutter run --dart-define=BRAND=bbqrice --dart-define=API_BASE_URL=http://100.107.174.72:3002
+```
+
+Demo accounts (password `1234`): `admin@bbq.test`, `inspector@bbq.test`, `manager@bbq.test` (Johns Creek).
+
+Without `BRAND=bbqrice` the app keeps its original look; without `SEED_BRAND` the bakery demo data is seeded. Brand colors are in `mobile/lib/theme/app_theme.dart`, names in `mobile/lib/brand/brand.dart`, and the BBQ+Rice seed data in `backend/db/seeds/bbq_rice.rb`.
+
 ## Demo Login Accounts
 
 - HQ Admin: `admin@bakery-inspection.test` / `password123`

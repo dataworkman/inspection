@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../brand/brand.dart';
 import '../auth/auth_state.dart';
 import '../inspections/inspection_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/format.dart';
+import '../widgets/brand_mark.dart';
 import '../widgets/content_width.dart';
 import 'actions_view.dart';
 import 'dashboard_view.dart';
@@ -100,7 +102,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(current.title),
+        title: kIsBbqRice
+            ? Row(
+                children: [
+                  const BrandBadge(size: 32),
+                  const SizedBox(width: AppSpacing.md),
+                  Text(current.title),
+                ],
+              )
+            : Text(current.title),
         actions: [
           _AccountMenu(user: auth.user, onLogout: _logout),
           const SizedBox(width: AppSpacing.sm),

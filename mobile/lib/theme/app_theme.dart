@@ -1,18 +1,29 @@
 import 'package:flutter/material.dart';
 
-/// Design tokens shared by every screen.
+import '../brand/brand.dart';
+
+/// Design tokens shared by every screen. The BBQ+Rice build (BRAND=bbqrice)
+/// swaps the green for a charcoal-and-ember palette on a warm rice-white
+/// background; everything else reads these same names.
 abstract final class AppColors {
-  static const primary = Color(0xFF1F6E4D);
-  static const primaryDark = Color(0xFF0B3A27);
-  static const primarySoft = Color(0xFFDCEFE4);
-  static const background = Color(0xFFF4F6F4);
+  static const primary = kIsBbqRice ? Color(0xFFC8381C) : Color(0xFF1F6E4D);
+  static const primaryDark = kIsBbqRice ? Color(0xFF6B1B0C) : Color(0xFF0B3A27);
+  static const primarySoft = kIsBbqRice ? Color(0xFFFBE4DA) : Color(0xFFDCEFE4);
+  static const background = kIsBbqRice ? Color(0xFFFAF6F0) : Color(0xFFF4F6F4);
   static const surface = Colors.white;
-  static const surfaceMuted = Color(0xFFEEF2EF);
-  static const border = Color(0xFFD9E0DB);
-  static const borderSoft = Color(0xFFE6EBE7);
-  static const text = Color(0xFF17211C);
-  static const textMuted = Color(0xFF5A6660);
-  static const textFaint = Color(0xFF8A958F);
+  static const surfaceMuted =
+      kIsBbqRice ? Color(0xFFF3ECE3) : Color(0xFFEEF2EF);
+  static const border = kIsBbqRice ? Color(0xFFE5DACC) : Color(0xFFD9E0DB);
+  static const borderSoft = kIsBbqRice ? Color(0xFFEFE7DC) : Color(0xFFE6EBE7);
+  static const text = kIsBbqRice ? Color(0xFF221A16) : Color(0xFF17211C);
+  static const textMuted = kIsBbqRice ? Color(0xFF6A5D55) : Color(0xFF5A6660);
+  static const textFaint = kIsBbqRice ? Color(0xFF9A8C83) : Color(0xFF8A958F);
+
+  /// BBQ+Rice brand accents: grill charcoal and a gold "+" / rice glow.
+  static const charcoal = Color(0xFF1C1714);
+  static const charcoalSoft = Color(0xFF2C2420);
+  static const ember = Color(0xFFE8572C);
+  static const gold = Color(0xFFF2B33D);
 }
 
 abstract final class AppSpacing {
