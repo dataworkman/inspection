@@ -51,6 +51,26 @@ class CorsAndSeedsTest < ActionDispatch::IntegrationTest
     assert_equal 3, User.count
   end
 
+  test "SEED_BRAND=bbqrice seeds the BBQ+Rice stores, checklist and accounts" do
+    ENV["SEED_BRAND"] = "bbqrice"
+    assert_output(/Seeded BBQ\+Rice: 11 stores/) { load Rails.root.join("db/seeds.rb") }
+
+    organization = Organization.find_by!(name: "BBQ+Rice Korean BBQ Bowl")
+    assert_equal 1, Organization.count
+    assert_equal 11, organization.stores.count
+    assert_equal %w[admin inspector store_manager], organization.users.order(:role).pluck(:role)
+    template = organization.inspection_templates.sole
+    assert_equal 100, template.inspection_categories.sum(:weight)
+    assert_equal 25, template.inspection_questions.count
+    assert User.find_by!(email: "manager@bbqrice-inspection.test").store.store_code == "JCRK"
+
+    # Seeding again changes nothing.
+    assert_output(/Seeded BBQ\+Rice: 11 stores/) { load Rails.root.join("db/seeds.rb") }
+    assert_equal 25, InspectionQuestion.count
+  ensure
+    ENV.delete("SEED_BRAND")
+  end
+
   private
 
   def with_rails_env(name)

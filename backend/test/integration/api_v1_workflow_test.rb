@@ -35,6 +35,8 @@ class ApiV1WorkflowTest < ActionDispatch::IntegrationTest
     inspection = response.parsed_body.fetch("inspection")
     inspection_id = inspection.fetch("id")
     response_id = inspection.fetch("responses").first.fetch("id")
+    # Each item carries its requirement text so the app can show it under the title.
+    assert_equal "Floors are clean.", inspection.fetch("responses").first.fetch("description")
 
     patch "/api/v1/inspection_responses/#{response_id}",
       headers: auth_headers(inspector_token),

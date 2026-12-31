@@ -864,6 +864,15 @@ class _ResponseTileState extends State<ResponseTile> {
                   children: [
                     Text(widget.response['title'] as String,
                         style: theme.textTheme.titleMedium),
+                    if ((widget.response['description'] as String?)
+                            ?.trim()
+                            .isNotEmpty ??
+                        false)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(widget.response['description'] as String,
+                            style: theme.textTheme.bodySmall),
+                      ),
                     _requirements(),
                   ],
                 ),

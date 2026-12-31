@@ -55,6 +55,7 @@ class InspectionResponse < ApplicationRecord
       category: question&.inspection_category&.name,
       category_position: question&.inspection_category&.position,
       title: question&.title,
+      description: question&.description,
       position: question&.position,
       max_score: question&.max_score,
       weight: question&.weight&.to_f,

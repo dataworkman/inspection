@@ -6,6 +6,13 @@ if Rails.env.production? && ENV["SEED_DEMO_DATA"] != "1"
   return
 end
 
+# SEED_BRAND=bbqrice seeds the BBQ+Rice Korean BBQ Bowl stores, checklist and
+# accounts instead of the demo bakery (db/seeds/bbq_rice.rb).
+if ENV["SEED_BRAND"] == "bbqrice"
+  load Rails.root.join("db/seeds/bbq_rice.rb")
+  return
+end
+
 organization = Organization.find_or_create_by!(name: "Demo Bakery Group")
 
 admin = User.find_or_create_by!(email: "admin@bakery-inspection.test") do |user|
